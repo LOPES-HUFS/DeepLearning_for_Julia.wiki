@@ -56,7 +56,7 @@ Julia를 배우기 전에, 먼저 해당 소프트웨어를 설치해야 한다.
 
 Julia의 REPL(Read-Eval-Print-Loop)는 Julia 코드를 읽고 실행하는 프로그램이다. 해당 창에 Enter키를 입력하면 아래와 같은 그림이 나타난다.
 
-
+https://github.com/LOPES-HUFS/DeepLearning_for_Julia/blob/master/images/스크린샷%202020-02-25%20오전%207.14.46.png
 
 해당 그림의 마지막 줄에 있는 는 명령을 입력하는 프롬프트(prompt)이며, 이곳에 코드를 입력하면 결괏값(Output)을 받을 수 있다.
 
