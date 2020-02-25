@@ -79,10 +79,13 @@ Hello, World!
 ```Julia
 julia> 40+2
 42
+
 julia> 43-1
 42
+
 julia> 6*7
 42
+
 julia> 84/2
 42.0
 ```
@@ -94,6 +97,7 @@ julia> 84/2
 ```Julia
 julia> 6^2+6
 42
+
 julia> 2^5+10
 42
 ```
@@ -109,8 +113,10 @@ julia> 2^5+10
 ```Julia
 julia> typeof(2)
 Int64
+
 julia> typeof(42.0)
 Float64
+
 julia> typeof("Hello, World!")
 String
 ```
@@ -122,6 +128,7 @@ String
 ```Julia
 julia> typeof("2")
 String
+
 julia> typeof("42.0")
 String
 ```
@@ -131,12 +138,15 @@ String
 ```Julia
 julia> 1,000,000
 (1, 0, 0)
+
 julia> typeof(1,000,000)
 ERROR: ArgumentError: typeof: too many arguments (expected 1)
 Stacktrace:
  [1] top-level scope at none:0
+
 julia> 1_000_000
 1000000
+
 julia> typeof(1_000_000)
 Int64
 ```
