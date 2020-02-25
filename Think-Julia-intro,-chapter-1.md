@@ -59,7 +59,7 @@ Julia의 REPL(Read-Eval-Print-Loop)는 Julia 코드를 읽고 실행하는 프�
 
 ![](https://github.com/LOPES-HUFS/DeepLearning_for_Julia/blob/master/images/스크린샷%202020-02-25%20오전%207.14.46.png)
 
-해당 그림의 마지막 줄에 있는 '''Julia>'''는 명령을 입력하는 프롬프트(prompt)이며, 이곳에 코드를 입력하면 결괏값(Output)을 받을 수 있다.
+해당 그림의 마지막 줄에 있는 'Julia>'는 명령을 입력하는 프롬프트(prompt)이며, 이곳에 코드를 입력하면 결괏값(Output)을 받을 수 있다.
 
 1-2) 첫 번째 프로그램
 
@@ -91,7 +91,7 @@ Julia의 REPL(Read-Eval-Print-Loop)는 Julia 코드를 읽고 실행하는 프�
 
 ![](https://github.com/LOPES-HUFS/DeepLearning_for_Julia/blob/master/images/그림5.png)
 
-정수는 '''int64'''로 표시되며, 소수는 '''float64'''로 표현된다. 또한 문자의 경우는'''string'''로 표시된다.
+정수는 'int64'로 표시되며, 소수는 'float64'로 표현된다. 또한 문자의 경우는'string'로 표시된다.
 
 그렇다면 변수 "2"나 "42.0" 의 데이터 타입은 어떨까? 두 변수는 숫자처럼 보이지만 인용구를 사용했기 때문에 문자로 인식된다.
 
