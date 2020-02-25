@@ -58,7 +58,7 @@ Julia의 REPL(Read-Eval-Print-Loop)는 Julia 코드를 읽고 실행하는 프�
 
 ![](https://github.com/LOPES-HUFS/DeepLearning_for_Julia/blob/master/images/스크린샷%202020-02-25%20오전%207.14.46.png)
 
-해당 그림의 마지막 줄에 있는 는 명령을 입력하는 프롬프트(prompt)이며, 이곳에 코드를 입력하면 결괏값(Output)을 받을 수 있다.
+해당 그림의 마지막 줄에 있는 ![](https://github.com/LOPES-HUFS/DeepLearning_for_Julia/blob/master/images/스크린샷%202020-02-25%20오전%209.34.08.png) 는 명령을 입력하는 프롬프트(prompt)이며, 이곳에 코드를 입력하면 결괏값(Output)을 받을 수 있다.
 
 1-2) 첫 번째 프로그램
 
