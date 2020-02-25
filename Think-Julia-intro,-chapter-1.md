@@ -57,10 +57,7 @@ Julia(이하 줄리아)는 2012년에 개발되었으며, 무료로 사용할 �
 
 Julia의 REPL(Read-Eval-Print-Loop)는 Julia 코드를 읽고 실행하는 프로그램이다. 해당 창에 Enter키를 입력하면 아래와 같은 그림이 나타난다.
 
-```Julia
-julia> println("Hello, World!")
-Hello, World!
-```
+![](https://github.com/LOPES-HUFS/DeepLearning_for_Julia/blob/master/images/스크린샷%202020-02-25%20오전%207.14.46.png)
 
 해당 그림의 마지막 줄에 있는 `Julia>`는 명령을 입력하는 프롬프트(prompt)이며, 이곳에 코드를 입력하면 결괏값(Output)을 받을 수 있다.
 
@@ -68,7 +65,10 @@ Hello, World!
 
 첫 번째 프로그램으로 우리가 작성할 코드는 "Hello, World!" 이다. 코드는 아래 그림과 같다.
 
-![](https://github.com/LOPES-HUFS/DeepLearning_for_Julia/blob/master/images/스크린샷%202020-02-25%20오전%209.36.58.png)
+```Julia
+julia> println("Hello, World!")
+Hello, World!
+```
 
 위 그림은 print코드의 예시이다. 여기서 print코드는 종이에 글씨를 복사하는 것이 아니라, 단지 입력한 코드에 대한 결괏값을 스크린에 보여주는 것을 의미한다. 인용구 기호("")는 글자의 시작과 끝에 사용하며, 결괏값에는 나타나지 않는다. 또한 괄호는 println이 함수라는 것을 알려준다. 함수에 대해서는 3장에서 배울 것이다.
 
@@ -76,13 +76,27 @@ Hello, World!
 
 "Hello, world!" 다음으로는 사칙연산이다. Julia는 덧셈이나 곱셈과 같은 기본적인 연산자들을 제공한다. 연산자 기호들은 +는 덧셈, -는 뺄셈, *는 곱셈, /는 나눗셈이다. 해당 기호들을 사용한 예시는 아래의 그림과 같다.
 
-![](https://github.com/LOPES-HUFS/DeepLearning_for_Julia/blob/master/images/그림4.png)
+```Julia
+julia> 40+2
+42
+julia> 43-1
+42
+julia> 6*7
+42
+julia> 84/2
+42.0
+```
 
 위의 계산식에서 유일하게 나눗셈만 답이 소수점으로 나오는데, 그 이유는 바로 다음 글인 데이터 타입에서 설명할 것이다.
 
 마지막으로 연산자 ^는 거듭제곱에 대한 기호이다. 즉, 앞의 수를 뒤의 수만큼 제곱하는 것이다.
 
-
+```Julia
+julia> 6^2+6
+42
+julia> 2^5+10
+42
+```
 
 1-4) 변수 그리고 데이터 타입들
 
@@ -92,17 +106,40 @@ Hello, World!
 
 만약에 해당 변수가 어떤 데이터 타입인지 모르겠다면, REPL에 아래의 코드를 입력해보자.
 
-![](https://github.com/LOPES-HUFS/DeepLearning_for_Julia/blob/master/images/그림5.png)
+```Julia
+julia> typeof(2)
+Int64
+julia> typeof(42.0)
+Float64
+julia> typeof("Hello, World!")
+String
+```
 
 정수는 `int64`로 표시되며, 소수는 `float64`로 표현된다. 또한 문자의 경우는`string`로 표시된다.
 
 그렇다면 변수 "2"나 "42.0" 의 데이터 타입은 어떨까? 두 변수는 숫자처럼 보이지만 인용구를 사용했기 때문에 문자로 인식된다.
 
-![](https://github.com/LOPES-HUFS/DeepLearning_for_Julia/blob/master/images/그림7.png)
+```Julia
+julia> typeof("2")
+String
+julia> typeof("42.0")
+String
+```
 
 큰 정수를 변수로 사용할 때 자연스럽게 1,000,000와 같이 콤마를 넣어 수를 사용한다면, Julia에서는 이를 정수로 인식하지 못한다. Julia는 콤마를 연속된 정수들을 분리하는 기호로서 인식한다. 그렇기 때문에 만약 위와 같은 효과를 주고 싶다면 1_000_000 와 같이 언더바를 사용해야 한다.
 
-![](https://github.com/LOPES-HUFS/DeepLearning_for_Julia/blob/master/images/그림8.png)
+```Julia
+julia> 1,000,000
+(1, 0, 0)
+julia> typeof(1,000,000)
+ERROR: ArgumentError: typeof: too many arguments (expected 1)
+Stacktrace:
+ [1] top-level scope at none:0
+julia> 1_000_000
+1000000
+julia> typeof(1_000_000)
+Int64
+```
 
 1-5) 형식 언어와 자연어
 
