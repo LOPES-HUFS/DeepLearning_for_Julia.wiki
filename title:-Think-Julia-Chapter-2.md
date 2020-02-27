@@ -24,7 +24,7 @@ julia> π_val = 3.141592653589793
 
 ### 2-2. 변수 이름
 
-변수 이름은 길이에 제약 없이 설정할 수 있으며, 프로그래머들은 일반적으로 변수 이름에 특정 의미(변수의 목적 등)를 담아 사용한다. 변수 이름은 거의 모든 유니코드 글자들을 포함할 수 있지만, _처음을_ 숫자로 시작할 수는 없다. 또한 대문자를 사용하는 것이 문제가 되지는 않지만 주로 소문자를 이용하여 변수 이름을 만든다. 
+변수 이름은 길이에 제약 없이 설정할 수 있으며, 프로그래머들은 일반적으로 변수 이름에 특정 의미(변수의 목적 등)를 담아 사용한다. 변수 이름은 거의 모든 유니코드 글자들을 포함하지만, 숫자를 이름의 시작으로는 사용할 수 없다. 또한 대문자를 사용하는 것이 문제가 되지는 않지만 주로 소문자를 이용하여 변수 이름을 만든다. 
 
 밑줄문자(_)도 변수 이름에 사용할 수 있다. 이 문자는 your_name 이나 airspeed_of_unladen_swallow 와 같이 여러 단어가 연결된 이름에 단어들을 구분하는 구분자로서 사용된다. 
 
@@ -43,13 +43,13 @@ ERROR: syntax: unexpected "="
 사실 `struct`은 줄리아의 키워드이다. REPL에서는 프로그램의 구조를 이해하기 위해서 몇 가지의 키워드를 사용하는데, 이 키워드 또한 변수 이름으로 사용할 수 없다. 줄리아는 아래의 그림과 같은 키워드들을 가지고 있다.
 ```
 
-abstract type     baremodule   begin      break         catch
-const                  continue         do           else            elseif
-end                     export             finally     for              function
-global                 if                     import     importall    in
-let                       local               macro      module      mutable struct
-primitive type    quote              return      try              using
-struct                 where             while
+abstract type     baremodule     begin       break         catch
+const             continue       do          else          elseif
+end               export         finally     for           function
+global            if             import      importall     in
+let               local          macro       module        mutable struct
+primitive type    quote          return      try           using
+struct            where          while
 ```
 위의 키워드들을 모두 외울 필요는 없다. 만약 키워드로 변수 이름을 설정하려고 해도 대부분의 개발 환경에서는 키워드들을 다른 색깔로 보여주기 때문에 키워드임을 알 수 있다. 
 
@@ -84,9 +84,7 @@ julia> println(n)
 
 ### 2-4. 스크립트 모드
 
-지금까지는 REPL에 코드를 한 줄씩 직접 입력하여 실행하는 대화식 모드를 사용해왔다. 하지만 이 방법은 긴 코드를 작업하는 경우에는 매우 불편할 것이다.  그렇기에 대안으로서 스크립트 모드를 사용하고자 한다.  **스크립트 모드**란 코드들을 _스크립트라는_(이거 빼는 편이 좋지 않을까?) 파일에 저장한 후, 줄리아를 실행하여 한번에 작동시킬 것이다. 줄리아의 스크립트 파일은 `.ji`이라는 확장자명을 가진다. 따라서 스크립트 파일은 텍스트 문서에서 코드를 작성한 후 확장자를 `.ji`로 저장하면 생성할 수 있다.
-
-(윗 단락 전체를 쉽게 쓸 수 있을 것 같다.)
+지금까지는 REPL에 코드를 한 줄씩 직접 입력하여 실행하는 대화식 모드를 사용해왔다. 하지만 이 방법은 긴 코드를 작업하는 경우에는 매우 불편할 것이다.  그렇기에 대안으로서 스크립트 모드를 사용하고자 한다.  **스크립트 모드**란 코드들을 파일에 저장한 후, 줄리아를 실행하여 한번에 작동시키는 것이다. 줄리아의 스크립트 파일은 `.ji`이라는 확장자명을 가진다.
 
 줄리아는 두 모드를 모두 제공하기 때문에 스크립트에 배치하기 전에 대화식 모드에서 코드를 테스트 해볼 수 있다. 
 
