@@ -1,7 +1,7 @@
 ---
 title: Think Julia Chapter 2
 ---
->글을 시작하기에 앞서 이 포스트는 Allen Downey, Ben Lauwens의 저서인 Think Julia: How to Think Like a Computer Scientist 를 바탕으로 작성된 글임을 알려드립니다.
+> 글을 시작하기에 앞서 이 포스트는 Allen Downey, Ben Lauwens의 저서인 Think Julia: How to Think Like a Computer Scientist 를 바탕으로 작성된 글임을 알려드립니다.
 
 ## 2.  변수 , 표현식과 명령문
 
