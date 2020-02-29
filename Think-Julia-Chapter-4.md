@@ -160,13 +160,15 @@ function polygon(t,len,n)
 
 -`t` 와 반지름 `r`를 매개 변수로 하는 `circle`함수를 작성하시오.
  
+```Julia
+
 Function circle(t, r)
 	circum = 2* π *r
 	n=20
 	len=circum/n
 	polygon(t, len, n)
 end
-
+```
 
 ### 캡슐화
 
@@ -206,6 +208,7 @@ end
     square(🐢, 100)
 end
 ```
+
 함수에 매개 변수를 추가하는 것은 해당 함수를 보다 다양한 환경에서 일반적으로 사용할 수 있게 만들어주기 때문에 일반화(Generalization)라고 한다. 매개 변수 `len`을 추가함으로써 `square`함수는 이제 사각형의 길이를 조정할 수 있게 되었다. 
 
 ```Julia
