@@ -112,7 +112,7 @@ function square()
                turn(t,-90)
            end
        end
-       end
+end
 ```
 
 -`t`를 `sqaure`의 인수로 전달하는 함수를 작성한 후, 매크로를 실행하시오.
