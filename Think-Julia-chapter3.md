@@ -7,7 +7,7 @@
 
 ### 함수 호출
 
-_우리는 이미 함수 호출의 예시를 보았다._ (쉽게 우리말로)
+우리는 이미 함수를 호출해 본 경험이 있다.
 
 ```Julia
 julia> println("Hello, World!")
@@ -28,7 +28,7 @@ julia> parse(Int64, "Hello")
 ERROR: ArgumentError: invalid base 10 digit 'H' in "Hello"
 ``` 
 
-또한 `trunc`함수는 소수를 인수로 받아 나머지들을 제거한 후, 남은 정수만을 반환한다. 
+또한 `trunc()`는 소수를 인수로 받아 나머지들을 제거한 후, 남은 정수만을 반환한다. 
 
 ```Julia
 julia> trunc(Int64, 3.99999)
@@ -37,14 +37,14 @@ julia> trunc(Int64, -2.3)
 -2
 ```
 
-`float`함수는 정수를 소수로 변환한다.
+`float()`는 정수를 소수로 변환한다.
 
 ```Julia
 julia> float(32)
 32.0
 ```
 
-마지막으로, `string`함수는 인수들을 모두 문자로 변환한다.
+마지막으로, `string()`는 인수들을 모두 문자로 변환한다.
 
 ```Julia
 julia> string(32)
@@ -55,7 +55,7 @@ julia> string(3.14159)
 
 ### 수학 함수
 
-줄리아에서는 _대부분의 수학 함수들이 바로 사용 가능하다._ (한글로 쉽게) 대부분의 수학 관련 함수를 가지고 있다.
+줄리아는 대부분의 기본적인 수학 함수들이 내장되어 있다.
 
 ```Julia
 ratio = signal_power / noise_power
@@ -67,7 +67,7 @@ decibels = 10 * log10(ratio)
 radians = 0.7
 height = sin(radians)
 ```
-다음의 예시는 해당 `radians`을 `sin`함수에 적용한다. 위의 예시에서 볼 수 있듯이 줄리아는 `sin`함수 및 기타 삼각 함수 (cos, tan 등) 또한 제공한다.
+다음의 예시는 해당 `radians`을 `sin()`에 적용한다. 위의 예시에서 볼 수 있듯이 줄리아는 `sin()` 및 기타 삼각 함수 (cos, tan 등) 또한 제공한다.
 
 ```Julia
 julia> degrees = 45
@@ -80,7 +80,7 @@ julia> sin(radians)
 
 각도(degree)를 통해 `radians`을 구하기 위해서는 각도를 180으로 나누고 `π`를 곱해야 한다. 줄리아에서는 `π`도 바로 사용할 수 있으며, 소수점 16자리까지 정확하다.
 
-### _구성_ (영어로 한글 표기)
+### 컴포지션(composition)
 
 지금까지 우리는 변수, 표현식, 명령문과 같은 프로그램의 요소들이 어떻게 결합하는지에 대해서 이야기하고자 한다.
 프로그래밍 언어의 가장 유용한 특징 중 하나는 작은 요소들을 가져와서 프로그램을 구성할 수 있다는 것이다. 예를 들어 함수의 인수로 산술연산자를 포함한 모든 종류의 표현식들을 사용할 수 있다. 
@@ -90,7 +90,7 @@ x = sin(degrees / 360 * 2 * π)
 x = exp(log(x+1))
 ```
 
-_할당문의 왼쪽은 무조건 변수 이름이 와야 한다_. 이 한 가지의 규칙만 어기지 않는다면, 표현식 대부분에 값을 넣을 수 있다. 
+할당문의 왼쪽은 무조건 변수 이름이 와야 한다. 이 한 가지의 규칙만 어기지 않는다면, 표현식 대부분에 값을 넣을 수 있다. 
 
 ```Julia
 julia> minutes = hours * 60 # right
@@ -133,8 +133,8 @@ function repeatlyrics()
 end
 ```
 
-`repeatlyrics`함수는 앞서 만들었던 `printlyrics`를 두 번 실행하도록 정의하였다.
- 이후 `repeatlyrics`함수를 호출한다면 다음과 같은 결과를 얻을 수 있다.
+`repeatlyrics()`는 앞서 만들었던 `printlyrics()`를 두 번 실행하도록 정의하였다.
+ 이후 `repeatlyrics()`를 호출한다면 다음과 같은 결과를 얻을 수 있다.
 
 ```Julia
 julia> repeatlyrics()
@@ -162,7 +162,7 @@ end
 repeatlyrics()
 ```
 
-위의 프로그램은 `repeatlyrics`함수와 `printlyrics`함수를 정의한다. 함수를 정의하는 코드는 오로지 함수 객체를 만드는 역할만 하며, 함수가 호출되기 전까지는 함수 본문의 코드가 진행되지 않는다. 따라서 특정 함수를 사용하고 싶다면, 함수를 먼저 정의한 후에 함수를 호출해야 한다.
+위의 프로그램은 `repeatlyrics()`와 `printlyrics()`를 정의한다. 함수를 정의하는 코드는 오로지 함수 객체를 만드는 역할만 하며, 함수가 호출되기 전까지는 함수 본문의 코드가 진행되지 않는다. 따라서 특정 함수를 사용하고 싶다면, 함수를 먼저 정의한 후에 함수를 호출해야 한다.
 
 ### 실행 과정
 
@@ -183,11 +183,11 @@ end
 repeatlyrics()
 ```
 
-이 예시를 통해 실행과정을 본다면, 줄리아는 먼저 `printlyrics`함수를 정의한다. 그 후 `repeatlyrics`함수를 정의한 후 호출한다. 호출된  `repeatlyrics`함수는 위에 정의된 본문으로 돌아가 `printlyrics`함수를 호출하는 명령문을 수행한다. 다음으로 호출된 `printlyrics`함수는 해당 함수의 정의된 본문으로 돌아가 명령문을 수행한다. 그 결과가 `repeatlyrics`함수를 호출한 결과로 도출되는 것이다.
+이 예시를 통해 실행과정을 본다면, 줄리아는 먼저 `printlyrics()`를 정의한다. 그 후 `repeatlyrics()`를 정의한 후 호출한다. 호출된  `repeatlyrics()`는 위에 정의된 본문으로 돌아가 `printlyrics()`를 호출하는 명령문을 수행한다. 다음으로 호출된 `printlyrics()`는 해당 함수의 정의된 본문으로 돌아가 명령문을 수행한다. 그 결과가 `repeatlyrics()`를 호출한 결과로 도출되는 것이다.
 
 ### 매개 변수와 인수
 
-몇 몇의 함수들은 인수를 필요로 한다. 예를 들어 `sin`함수를 호출하기 위해서는 숫자 한 개를 인수로 입력해야 하며, `parse`함수의 경우 숫자 유형과 문자열 두 개를 인수로 입력해야 한다.
+몇 몇의 함수들은 인수를 필요로 한다. 예를 들어 `sin()`를 호출하기 위해서는 숫자 한 개를 인수로 입력해야 하며, `parse()`의 경우 숫자 유형과 문자열 두 개를 인수로 입력해야 한다.
 
 함수 내부에서 인수는 매개 변수라는 변수에 할당된다. 다음 예시는 인수를 취하는 함수에 대한 정의이다.
 
@@ -213,7 +213,7 @@ julia> printtwice(π)
 π = 3.1415926535897...
 ```
 
-`printtwice`함수에 내장되어 있는 `println`함수는 모든 표현식들을 인수로 받으므로 `printtwice`함수 또한 모든 표현식들을 인수로 사용할 수 있다.
+`printtwice()`에 내장되어 있는 `println()`는 모든 표현식들을 인수로 받으므로 `printtwice()` 또한 모든 표현식들을 인수로 사용할 수 있다.
 
 ```Julia
 julia> printtwice("Spam "^4)
@@ -260,14 +260,14 @@ Bing tiddle tiddle bang.
 Bing tiddle tiddle bang.
 ```
 
-위의 실행에서 `cattwice`함수가 종료되는 순간 내부 변수 `conat`은 삭제된다. 그렇기 때문에  `conat`을 인쇄하려고 하면 아래와 같은 오류를 만날 수 있다.
+위의 실행에서 `cattwice()`가 종료되는 순간 내부 변수 `conat`은 삭제된다. 그렇기 때문에  `conat`을 인쇄하려고 하면 아래와 같은 오류를 만날 수 있다.
 
 ```Julia
 julia> println(concat)
 ERROR: UndefVarError: concat not defined
 ```
 
-매개 변수 또한 내부 변수이다. 즉, `printtwice`함수 정의에 사용된 매개 변수 `bruce` 또한 인쇄할 수 없다. 
+매개 변수 또한 내부 변수이다. 즉, `printtwice()` 정의에 사용된 매개 변수 `bruce` 또한 인쇄할 수 없다. 
 
 ### 스택 다이어그램
 
@@ -278,12 +278,12 @@ ERROR: UndefVarError: concat not defined
 
 fig31
 
-프레임은 함수가 호출되는 순서대로 배열한다. 위의 예에서는 `Main`이 `cattwice`함수를 호출하며, `cattwice`함수는 `printtwice`함수를 호출한다. 함수 외부에서 변수를 만들면, 이는 `Main`에 속한다. 
+프레임은 함수가 호출되는 순서대로 배열한다. 위의 예에서는 `Main`이 `cattwice()`를 호출하며, `cattwice()`는 `printtwice()`를 호출한다. 함수 외부에서 변수를 만들면, 이는 `Main`에 속한다. 
 
 각 매개 변수는 해당 인수와 동일한 값을 나타낸다. 따라서 `part1`은 `line1`과 같고 `part2`는  `line2`와 같으며, `bruce`는 `conat`과 같다.
 
 함수 호출 도중에 오류가 발생가면 줄리아는 해당 오류의 위치를 알려 준다.
-예를 들어,  `printtwice`함수에서 `concat`에 액세스하려고하면 `UndefVarError`가 발생한다. 
+예를 들어,  `printtwice()`에서 `concat`에 액세스하려고하면 `UndefVarError`가 발생한다. 
 
 ```Julia
 ERROR: UndefVarError: concat not defined
@@ -305,7 +305,7 @@ Stacktrace:
 golden = (sqrt(5) + 1) / 2
 ```
 
-위의 예시의 `sqrt`함수는 유익한 함수로서 반환 값을 가지고 있기 때문에 바로 계산이 가능하다.
+위의 예시의 `sqrt()`는 유익한 함수로서 반환 값을 가지고 있기 때문에 바로 계산이 가능하다.
 대화식 모드에서 함수를 호출하면, 다음과 같은 결과를 도출한다.
 
 ```Julia
@@ -336,7 +336,7 @@ julia> show(result)
 nothing
 ```
 
-위의 예시는 변수 `result`에 함수의 값을 할당하였지만, 밑에 결과를 보면 아무것도 없는 것을 확인할 수 있다.  두번째 코드의 결과인 `nothing`은 그 자체로 특수한 데이터타입이며,  문자열인 `”nothing”`과는 구분된다.
+위의 예시는 변수 `result`에 함수의 값을 할당하였지만, 밑에 결과를 보면 아무것도 없는 것을 확인할 수 있다.  두번째 코드의 결과인 `nothing`은 그 자체로 특수한 데이터 타입이며,  문자열인 `”nothing”`과는 구분된다.
 
 ```Julia
 julia> typeof(nothing)
