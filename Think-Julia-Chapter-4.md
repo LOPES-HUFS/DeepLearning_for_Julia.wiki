@@ -267,3 +267,118 @@ end
 위의 코드는 `len`의 값이 3에 가까울 수 있도록 `n`을 자동 설정한 코드다. `len`의 값은 호선의 길이로서 3정도가 원 크기와 상관없이 가장 적합하기에 3으로 결정하였다. 
 
 `n`값에 3을 더해준 것은 다각형의 선분이 적어도 3 이상이라는 것을 보장한다. 
+
+### 리팩토링
+
+이전 장에서 `circle()`를 설계할 때는 `polygon()`를 재사용할 수 있었다. 하지만 `arc()`는 지금까지 만들었던 함수들을 이용할 수 없다. 
+한가지 대안으로는 다각형의 사본을 만들고, 호로 변환하는 것이다. 결과는 다음 코드와 같다.
+
+```Julia
+function arc(t, r, angle)
+    arc_len = 2 * π * r * angle / 360
+    n = trunc(arc_len / 3) + 1
+    step_len = arc_len / n
+    step_angle = angle / n
+    for i in 1:n
+        forward(t, step_len)
+        turn(t, -step_angle)
+    end
+end
+```
+
+이 함수의 후반부는 `polygon()`와 유사해보이지만 핵심요소인 인터페이스를 변경했기 때문에 재사용한 것이라고 볼 수는 없다. 따라서 위의 예시는  `angle`이라는 변수를 추가하여 `polygon()`을 일반화하였기 때문에 해당 함수는 더 이상 `다각형(polygon)`라는 이름을 가질 수 없다. 
+
+지금부터는 더 일반적으로 사용할 수 있는 `polyline()`을 만들어보자.
+
+```Julia
+function polyline(t, n, len, angle)
+    for i in 1:n
+        forward(t, len)
+        turn(t, -angle)
+    end
+end
+```
+
+위의  `polyline()`을 이용하여 `polygon()`과 `arc()`을 더 간단하게 캡슐화할 수 있다.
+
+```Julia
+function polygon(t, n, len)
+    angle = 360 / n
+    polyline(t, n, len, angle)
+end
+
+function arc(t, r, angle)
+    arc_len = 2 * π * r * angle / 360
+    n = trunc(arc_len / 3) + 1
+    step_len = arc_len / n
+    step_angle = angle / n
+    polyline(t, n, step_len, step_angle)
+end
+```
+
+마지막으로 `arc()`을 이용하여 `circle()`를 간단하게 표현할 수 있다.
+
+```Julia
+function circle(t, r)
+    arc(t, r, 360)
+end
+```
+
+지금까지 복잡했던 코드들을 일반화하고 캡슐화하여 정리하였다. 이와같이 인터페이스를 개선하고 코드 재사용을 위해 프로그램을  정리하는 과정을 리팩토링이라고 한다. 이 경우는 호를 구하는 `arc()`과 다각형을 구하는 `polygon()`의 유사점을 발견하여 `polyline()`으로 정리했습니다. 
+
+프로그램을 미리 계획한 경우에는 먼저  `polyline()`을 작성하여 리팩토링을 생략했겠지만, 대부분 프로젝트 시작시에 모든 인터페이스를 설계하지 못한다. 따라서 리팩토링을 하는 법을 알아두는 것도 중요하다.
+
+### 개발 계획
+
+개발 계획은 프로그램을 만드는 프로세스이다. 이 사례 연구에서 사용한 프로세스는 “캡슐화 및 일반화”이며, 이 프로세스의 단계는 다음과 같다.
+
+1. 함수 정의 없이 작은 프로그램을 작성하기.
+2. 일단 프로그램이 작동하면, 일관된 부분을 찾아서 함수로 캡슐화하고 이름을 지정하기
+3. 함수에 적절한 매개 변수를 추가하여 함수를 일반화하기
+4. 프로그램 기능이 원하는만큼 나올 때까지 1-3단계를 반복하기
+5. 리팩토링을 통해 프로그램을 개선하기 (캡슐화와 일반화 다시 점검)
+
+이 프로세스에는 몇 가지 단점이 있기 때문에, 이후 단점에 대해 알아보고 대안을 논의할 것이다. 하지만 프로그램을 함수로 설정하는 방법을 모르는 경우에는 유용하게 사용할 수 있는 방법이다. 
+
+### 독스트링(Docstring)
+
+독스트링(Docstring)의 ‘Doc’은 ‘documentation’의 줄임말이며, 이는 함수 앞에 인터페이스를 설명하는 설명을 의미한다 . 아래 예시를 보자.
+
+```Julia
+"""
+polyline(t, n, len, angle)
+
+Draws n line segments with the given length and
+angle (in degrees) between them.  t is a turtle.
+"""
+function polyline(t, n, len, angle)
+    for i in 1:n
+        forward(t, len)
+        turn(t, -angle)
+    end
+end
+```
+
+위의 예시와 같은 문법(`“””`)을 사용하여 함수 앞에 작성하며, 이후 REPL에서 `?`를 입력하고 함수의 이름을 치면 문서를 확인할 수 있다.
+
+```Julia
+help?> polyline
+search:
+
+  polyline(t, n, len, angle)
+
+  Draws n line segments with the given length and angle (in degrees) between them. t is a turtle.
+```
+
+독스트링에는 해당 함수를 사용하기 위한 필수적인 정보가 포함되어 있다. 따라서 팀 단위로 개발을 하는 경우에는 만든 함수에 독스트링을 붙여 다른 사람들도 쉽게 사용할 수 있도록 하는 것이 좋다. 
+
+### 디버깅
+
+인터페이스는 함수와 사용자 사이의 계약과 같다. 사용자는 특정 매개 변수를 제공하고 함수는 특정 작업을 수행한다. 
+예를 들어 `polyline()`에서는 4개의 인수가 필요하다. t는 `Turtle()`이어야 하며 `n`은 정수여야 하고, `len`은 양수여야 한다. `angle`은 각도로 인식되어야 하며, 도 단위로 설정되어 있다.
+
+이런 요구사항들은 함수가 실행되기 전에 `true`로 간주되기 때문에 전제조건(preconditions)이라고 한다. 반대로 함수 작동 끝에 생성되는 결과 등을 사후 조건(postconditions)라고 한다. 
+
+전제 조건의 오류는 사용자의 책임이다. 사용자들이 전제 조건을 어겨서 함수가 제대로 작동하지 않는다면 이는 사용자측에 버그가 있는 것이다. (함수에는 버그가 없다.)
+
+하지만 만약 전제 조건은 알맞게 작성했는데 사후 조건이 이상하다면, 이것은 함수에 버그가 있는 것이다. 따라서 해당 함수의 전제 조건과 사후 조건을 명확하게 아는 것은 디버깅에 많은 도움을 준다.
