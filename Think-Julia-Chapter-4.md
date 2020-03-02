@@ -1,7 +1,7 @@
 ---
 > 글을 시작하기에 앞서 이 포스트는 Allen Downey, Ben Lauwens의 저서인 Think Julia: How to Think Like a Computer Scientist 를 바탕으로 작성된 글임을 알려드립니다.
 
-> 이 포스트는 [4. Case Study: Interface Design](https://benlauwens.github.io/ThinkJulia.jl/latest/book.html#chap04)를 한글로 요약 정리한 글입니다.
+> 이 포스트는 [Case Study: Interface Design](https://benlauwens.github.io/ThinkJulia.jl/latest/book.html#chap04)를 한글로 요약 정리한 글입니다.
 
 
 ## 사례 연구: 인터페이스 디자인
@@ -96,9 +96,9 @@ Hello!
 end
 ```
 
-`for`문의 문법은 함수를 정의하는 것과 비슷하다. 헤더(header)와 본문이 있으며, 마지막에는 키워드 `end`를 사용한다. _본문에는 여러 개의 명령문들이 포함된다. _
+`for`문의 문법은 함수를 정의하는 것과 비슷하다. 헤더(header)와 본문이 있으며, 마지막에는 키워드 `end`를 사용한다.
 
-또한 `for`문은 본문을 헤더에 지정된 수만큼 반복하므로 루프(loop)라고도 부른다. 위의 예시의 경우는 (`i in 1:4`처럼 4번이라고 지정했음)  4번 반복 실행한다.
+또한 `for`문은 본문을 헤더에 지정된 수만큼 반복하므로 루프(loop)라고도 부른다. 위의 예시의 경우는 (`i in 1:4`처럼 4번이라고 지정했음) 4번 반복 실행한다.
 
 ### 예시 풀어보기
 
@@ -163,13 +163,17 @@ function polygon(t,len,n)
 
 - `t` 와 반지름 `r`를 매개 변수로 하는 `circle()`를 작성하시오.
  
-Function circle(t, r)
+```Julia
+function circle(t, r)
 	circum = 2* π *r
 	n=20
 	len=circum/n
 	polygon(t, len, n)
 end
-
+@svg begin
+           circle(🐢,50)
+       end
+```
 
 ### 캡슐화
 
@@ -195,7 +199,7 @@ end
 
 ### 일반화
 
-다음으로는  `len`이라는 매개 변수를 추가하는 것이다. 코드는 아래와 같다.
+다음으로는 `len`이라는 매개 변수를 추가하는 것이다. 코드는 아래와 같다.
 
 ```Julia
 function square(t, len)
@@ -273,7 +277,7 @@ end
 ### 리팩토링
 
 이전 장에서 `circle()`를 설계할 때는 `polygon()`를 재사용할 수 있었다. 하지만 `arc()`는 지금까지 만들었던 함수들을 이용할 수 없다. 
-한가지 대안으로는 다각형의 사본을 만들고, 호로 변환하는 것이다. 결과는 다음 코드와 같다.
+한가지 대안으로는 다각형의 사본을 만들고, 호선으로 변환하는 것이다. 결과는 다음 코드와 같다.
 
 ```Julia
 function arc(t, r, angle)
@@ -326,7 +330,7 @@ function circle(t, r)
 end
 ```
 
-지금까지 복잡했던 코드들을 일반화하고 캡슐화하여 정리하였다. 이와같이 인터페이스를 개선하고 코드 재사용을 위해 프로그램을  정리하는 과정을 리팩토링이라고 한다. 이 경우는 호를 구하는 `arc()`과 다각형을 구하는 `polygon()`의 유사점을 발견하여 `polyline()`으로 정리했습니다. 
+지금까지 복잡했던 코드들을 일반화하고 캡슐화하여 정리하였다. 이와같이 인터페이스를 개선하고 코드 재사용을 위해 프로그램을  정리하는 과정을 리팩토링이라고 한다. 이 경우는 호를 구하는 `arc()`과 다각형을 구하는 `polygon()`의 유사점을 발견하여 `polyline()`으로 정리하였다. 
 
 프로그램을 미리 계획한 경우에는 먼저  `polyline()`을 작성하여 리팩토링을 생략했겠지만, 대부분 프로젝트 시작시에 모든 인터페이스를 설계하지 못한다. 따라서 리팩토링을 하는 법을 알아두는 것도 중요하다.
 
@@ -344,7 +348,7 @@ end
 
 ### 독스트링(Docstring)
 
-독스트링(Docstring)의 ‘Doc’은 ‘documentation’의 줄임말이며, 이는 함수 앞에 인터페이스를 설명하는 설명을 의미한다 . 아래 예시를 보자.
+독스트링(Docstring)의 ‘Doc’은 ‘documentation’의 줄임말이며, 이는 함수 앞에 인터페이스를 설명하는 설명을 의미한다. 아래 예시를 보자.
 
 ```Julia
 """
