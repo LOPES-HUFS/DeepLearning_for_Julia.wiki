@@ -1,7 +1,7 @@
 ---
 > 글을 시작하기에 앞서 이 포스트는 Allen Downey, Ben Lauwens의 저서인 Think Julia: How to Think Like a Computer Scientist 를 바탕으로 작성된 글임을 알려드립니다.
 
-> 이 포스트는 이 포스트는 [4. Case Study: Interface Design](https://benlauwens.github.io/ThinkJulia.jl/latest/book.html#chap04)를 한글로 요약 정리한 글입니다.
+> 이 포스트는 [4. Case Study: Interface Design](https://benlauwens.github.io/ThinkJulia.jl/latest/book.html#chap04)를 한글로 요약 정리한 글입니다.
 
 
 ## 사례 연구: 인터페이스 디자인
